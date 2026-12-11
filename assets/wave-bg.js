@@ -17,13 +17,13 @@ void main(){
  vec2 w=vec2(fbm(uv*1.3+2.6*q+vec2(1.7,9.2)+.6*T),fbm(uv*1.3+2.6*q+vec2(8.3,2.8)-.5*T));
  float f=fbm(uv*.9+2.2*w);
  float c=abs(fract(f*3.4+T*.25)-.5);
- float line=exp(-c*c*900.)*.6+exp(-c*c*90.)*.22;
+ float line=exp(-c*c*3200.)*.8+exp(-c*c*260.)*.12;
  float vis=smoothstep(.22,.62,fbm(uv*1.6+w*1.5-T*.8));
  float cloud=smoothstep(.2,.9,f);
  vec2 s=gl_FragCoord.xy/r;
- vec3 base=mix(vec3(.035),vec3(.15),cloud);
- base+=vec3(.07)*smoothstep(.9,.0,distance(s,vec2(.55,.62)));
- vec3 col=base+vec3(.92)*line*vis*.5;
+ vec3 base=mix(vec3(.09,.008,.012),vec3(.50,.04,.045),cloud);
+ base+=vec3(.16,.015,.02)*smoothstep(.9,.0,distance(s,vec2(.55,.62)));
+ vec3 col=base+vec3(1.,.62,.56)*line*vis*.55;
  col*=mix(.55,1.,smoothstep(0.,.45,s.y));
  gl_FragColor=vec4(col,1.);
 }`;
@@ -36,7 +36,7 @@ void main(){
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const ur = gl.getUniformLocation(pr, "r"), ut = gl.getUniformLocation(pr, "t");
-  const size = () => { const k = Math.min(devicePixelRatio || 1, 2) * .6; const w = Math.round(cv.clientWidth * k), h = Math.round(cv.clientHeight * k);
+  const size = () => { const k = Math.min(devicePixelRatio || 1, 2) * .9; const w = Math.round(cv.clientWidth * k), h = Math.round(cv.clientHeight * k);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } };
   let on = true, last = 0; const t0 = performance.now() - 20000 * Math.random();
   new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) requestAnimationFrame(loop); }).observe(cv);

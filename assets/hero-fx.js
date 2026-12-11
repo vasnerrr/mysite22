@@ -1,3 +1,4 @@
+(() => { const f = () => document.documentElement.classList.toggle("is-scrolled", scrollY > 40); addEventListener("scroll", f, { passive: true }); f(); })();
 (() => {
   const mode = document.documentElement.dataset.hero;
   if (mode !== "scroll") return;
